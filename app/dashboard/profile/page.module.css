@@ -1,0 +1,509 @@
+.profilePage {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  animation: fadeIn 0.4s ease;
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-size: 1.85rem;
+  font-weight: 700;
+}
+
+/* User Card */
+.userCard {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.5rem;
+  box-shadow: var(--shadow-md);
+}
+
+.userName {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.userEmail {
+  color: var(--color-text-secondary);
+  font-size: 0.88rem;
+  margin-top: 2px;
+}
+
+.userBadges {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.levelBadge {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary-dark);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+}
+
+.statusBadge {
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text-secondary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+}
+
+/* Layout Grid */
+.layoutGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.sectionCard {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sectionTitle {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 12px;
+}
+
+/* Certificate item */
+.certList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.certItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.certIcon {
+  font-size: 1.5rem;
+}
+
+.certInfo {
+  flex: 1;
+}
+
+.certName {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.certMeta {
+  font-size: 0.75rem;
+  color: var(--color-text-tertiary);
+  margin-top: 2px;
+}
+
+.certBtn {
+  background-color: var(--color-text-primary);
+  color: var(--color-bg);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+}
+
+.certBtn:hover {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+/* PDF Certificate Frame */
+.certPreview {
+  margin-top: 12px;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 12px;
+  background-color: var(--color-bg-secondary);
+}
+
+.certFrame {
+  border: 8px double var(--color-primary-dark);
+  background-color: #faf8f5;
+  padding: 24px;
+  text-align: center;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+}
+
+.certInner {
+  border: 1px solid var(--color-border);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #0e090f;
+}
+
+.certLogo {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  margin-bottom: 8px;
+}
+
+.certAcademy {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+}
+
+.certTitleLine {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  color: var(--color-secondary);
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 4px;
+  margin-bottom: 16px;
+  width: 80%;
+  text-transform: uppercase;
+}
+
+.certText {
+  font-size: 0.7rem;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.certStudent {
+  font-family: var(--font-heading);
+  font-size: 1.65rem;
+  font-weight: 700;
+  margin: 10px 0;
+  color: var(--color-text-primary);
+}
+
+.certCourse {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 8px 0;
+  color: var(--color-primary-dark);
+}
+
+.certFooter {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 24px;
+}
+
+.signBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 45%;
+}
+
+.signature {
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-style: italic;
+  font-weight: 600;
+  border-bottom: 1px solid var(--color-border);
+  width: 100%;
+  padding-bottom: 4px;
+}
+
+.signLabel {
+  font-size: 0.62rem;
+  color: var(--color-text-tertiary);
+  margin-top: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Invoices list */
+.invoiceList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.invoiceItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.invoiceIcon {
+  font-size: 1.5rem;
+}
+
+.invoiceInfo {
+  flex: 1;
+}
+
+.invoiceHeaderRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.invoiceId {
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.invoiceStatusPaid {
+  background-color: #d1fae5;
+  color: #065f46;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: var(--radius-full);
+}
+
+.invoiceDesc {
+  font-weight: 500;
+  font-size: 0.82rem;
+  margin-top: 4px;
+}
+
+.invoiceMeta {
+  font-size: 0.75rem;
+  color: var(--color-text-tertiary);
+  margin-top: 2px;
+}
+
+.invoiceBtn {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+}
+
+.invoiceBtn:hover {
+  background-color: var(--color-primary-light);
+  border-color: var(--color-primary);
+}
+
+/* Modal overlays */
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 24px;
+}
+
+.invoiceModal {
+  background-color: #ffffff;
+  color: #0e090f;
+  border-radius: var(--radius-xl);
+  max-width: 600px;
+  width: 100%;
+  padding: 32px;
+  box-shadow: var(--shadow-xl);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 16px;
+}
+
+.modalLogoHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.modalLogo {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.modalAcademy {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.modalTagline {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+}
+
+.modalCloseRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.modalPrintBtn {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+}
+
+.modalCloseBtn {
+  font-size: 1.25rem;
+  color: var(--color-text-secondary);
+}
+
+.modalBody {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.billingRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.billingRight {
+  text-align: right;
+}
+
+.invoiceTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.invoiceTable th {
+  text-align: left;
+  border-bottom: 1.5px solid var(--color-border);
+  padding-bottom: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+}
+
+.invoiceTable td {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.88rem;
+}
+
+.totalBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-self: flex-end;
+  width: 50%;
+  margin-top: 12px;
+}
+
+.totalRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+}
+
+.grandTotal {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  border-top: 1px solid var(--color-border);
+  padding-top: 8px;
+}
+
+.modalFooter {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--color-text-tertiary);
+  border-top: 1px solid var(--color-border);
+  padding-top: 16px;
+}
+
+/* Certificate print overlay */
+.printCertificateOverlay {
+  display: none;
+}
+
+
+
+
+@media (max-width: 1024px) {
+  .layoutGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .userCard {
+    flex-direction: column;
+    text-align: center;
+  }
+  .userBadges {
+    justify-content: center;
+  }
+  .totalBlock {
+    width: 100%;
+  }
+}

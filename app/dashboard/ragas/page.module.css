@@ -1,0 +1,145 @@
+.ragasPage {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  animation: fadeIn 0.4s ease;
+  padding-bottom: 40px;
+}
+.header { display: flex; flex-direction: column; gap: 6px; }
+.title { font-family: var(--font-heading); font-size: 1.85rem; font-weight: 700; }
+.subtitle { font-size: 0.9rem; color: var(--color-text-secondary); }
+
+.filters { display: flex; flex-direction: column; gap: 14px; }
+.searchWrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  max-width: 420px;
+}
+.searchInput {
+  flex: 1;
+  font-size: 0.9rem;
+  background: transparent;
+  color: var(--color-text-primary);
+  outline: none;
+  border: none;
+}
+.thaatFilters { display: flex; gap: 8px; flex-wrap: wrap; }
+.thaatBtn {
+  padding: 6px 16px;
+  border-radius: var(--radius-full);
+  border: 1.5px solid var(--color-border);
+  background: var(--color-surface);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  color: var(--color-text-secondary);
+}
+.thaatBtn:hover { border-color: var(--color-primary); color: var(--color-primary-dark); }
+.thaatBtnActive {
+  background: var(--color-primary) !important;
+  border-color: var(--color-primary) !important;
+  color: #fff !important;
+}
+
+.empty {
+  text-align: center;
+  padding: 50px;
+  color: var(--color-text-tertiary);
+  font-size: 0.9rem;
+}
+
+.ragaGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+.ragaCard {
+  background: var(--color-surface);
+  border-radius: var(--radius-xl);
+  border: 1.5px solid var(--color-border);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.ragaCard:hover {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+.ragaCardSelected { border-color: var(--color-primary); box-shadow: var(--shadow-md); }
+
+.ragaTop {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px;
+}
+.ragaIcon {
+  width: 46px; height: 46px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+.ragaInfo { flex: 1; }
+.ragaName { font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; color: var(--color-text-primary); }
+.ragaThaat { font-size: 0.78rem; color: var(--color-text-tertiary); margin-top: 2px; }
+.ragaTime {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary-light);
+  color: var(--color-primary-dark);
+}
+
+.ragaDetails {
+  padding: 0 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border-top: 1px solid var(--color-border);
+  margin-top: -1px;
+  padding-top: 16px;
+  animation: fadeInUp 0.3s ease;
+}
+.notationRow { display: flex; flex-direction: column; gap: 10px; }
+.notation {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-md);
+}
+.notationLabel { font-size: 0.72rem; font-weight: 700; color: var(--color-text-tertiary); text-transform: uppercase; }
+.notationValue { font-size: 0.9rem; font-weight: 600; color: var(--color-text-primary); font-family: var(--font-heading); }
+.swarsRow { display: flex; gap: 10px; flex-wrap: wrap; }
+.swarBadge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 14px;
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  min-width: 80px;
+  gap: 3px;
+}
+.swarBadgeLabel { font-size: 0.68rem; font-weight: 600; color: var(--color-text-tertiary); text-transform: uppercase; }
+.swarBadgeVal { font-family: var(--font-heading); font-size: 1rem; font-weight: 700; color: var(--color-primary-dark); }
+.ragaDesc { font-size: 0.82rem; color: var(--color-text-secondary); line-height: 1.6; }
+
+@media (max-width: 600px) {
+  .ragaGrid { grid-template-columns: 1fr; }
+}
