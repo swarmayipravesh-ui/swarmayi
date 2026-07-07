@@ -4,6 +4,7 @@ import { ThemeProvider } from "@/lib/theme-context";
 import ErrorBoundary from "@/components/ErrorBoundary";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://swarmayi.vercel.app'),
   title: "Swarmayi Music Academy | Learn. Practice. Perform.",
   description:
     "Swarmayi Music Academy — Premier Indian Classical Music education platform. Learn vocal, instrumental, and theory from master gurus.",
