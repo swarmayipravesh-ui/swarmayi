@@ -1,4 +1,4 @@
-'use client';
+// NOTE: No 'use client' — localStorage guards (typeof window check) make this safe for both client and server import
 
 // ============================================================
 // Types

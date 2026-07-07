@@ -110,10 +110,28 @@ export default function AdminDashboard() {
   const [ytDesc, setYtDesc] = useState('');
 
   // Initial Data loading and storage synchronisation
-  const reloadData = () => {
+  const reloadData = async () => {
     setStudentsRiyaaz(getAllStudentsRiyaazSummary());
     setRagas(getRagas());
     setYtPosts(getYouTubePosts());
+
+    // Fetch enrollments from server-side API (visible across all browsers/devices)
+    try {
+      const res = await fetch('/api/enrollments');
+      if (res.ok) {
+        const data = await res.json();
+        if (data.success && Array.isArray(data.enrollments)) {
+          // Merge server enrollments with local admin cash payments
+          const localEnrollments = getEnrollments();
+          const serverIds = new Set(data.enrollments.map((e: any) => e.id));
+          const localOnly = localEnrollments.filter(e => !serverIds.has(e.id));
+          setEnrollments([...data.enrollments, ...localOnly]);
+          return;
+        }
+      }
+    } catch {
+      // Fall back to localStorage if API is unavailable
+    }
     setEnrollments(getEnrollments());
   };
 
@@ -125,9 +143,17 @@ export default function AdminDashboard() {
     }
     setIsAdminAuthorized(true);
     reloadData();
+
+    // Auto-refresh every 30 seconds to show new student payments
+    const pollInterval = setInterval(() => reloadData(), 30_000);
+
     const handleStorage = () => reloadData();
     window.addEventListener('storage', handleStorage);
-    return () => window.removeEventListener('storage', handleStorage);
+    return () => {
+      clearInterval(pollInterval);
+      window.removeEventListener('storage', handleStorage);
+    };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Submit course
@@ -267,6 +293,26 @@ export default function AdminDashboard() {
 
     alert(`Manual payment of ₹${cashAmount.toLocaleString('en-IN')} saved successfully! The student profile has been updated.`);
 
+    // Also save to server-side shared store
+    try {
+      await fetch('/api/enrollments', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          studentName: cashStudentName,
+          email: cashStudentEmail,
+          phone: cashStudentPhone,
+          plan: cashItemSelected.toLowerCase().replace(/\s+/g, '-'),
+          planLabel: cashItemSelected,
+          amount: cashAmount,
+          paymentMethod: 'Cash (Admin Entry)',
+          status: 'Paid',
+        }),
+      });
+    } catch {
+      console.warn('Server enrollment save failed for cash payment.');
+    }
+
     // Reset fields
     setCashStudentName('');
     setCashStudentEmail('');
@@ -275,7 +321,7 @@ export default function AdminDashboard() {
     setCashAmount(3000);
     setCashModalOpen(false);
 
-    reloadData();
+    await reloadData();
   };
 
   // Delete helpers

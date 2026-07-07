@@ -1,18 +1,20 @@
 'use client';
 
+import { useState } from 'react';
 import styles from './LandingPage.module.css';
 import { useTheme } from '@/lib/theme-context';
 import { PLANS } from '@/lib/store';
 
 export default function LandingPage() {
   const { theme, toggleTheme } = useTheme();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
     <div className={styles.landing}>
       {/* Navbar */}
       <nav className={styles.nav}>
         <div className={styles.navInner}>
-          <div className={styles.navBrand}>
+          <div className={styles.navBrand} onClick={() => window.location.href = '/'}>
             <img src="/swarmayi-logo.png" alt="Swarmayi Logo" className={styles.navLogo} />
             <span className={styles.navName}>Swarmayi</span>
           </div>
@@ -29,14 +31,45 @@ export default function LandingPage() {
             <a href="/auth/login" className={styles.navBtnOutline}>Log In</a>
             <a href="/auth/register" className={styles.navBtnPrimary}>Start Free</a>
           </div>
-          <button className={styles.mobileMenuBtn} aria-label="Menu">
+          <button 
+            className={styles.mobileMenuBtn} 
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label="Menu"
+          >
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <line x1="3" y1="6" x2="21" y2="6"/>
-              <line x1="3" y1="12" x2="21" y2="12"/>
-              <line x1="3" y1="18" x2="21" y2="18"/>
+              {mobileMenuOpen ? (
+                <>
+                  <line x1="18" y1="6" x2="6" y2="18"/>
+                  <line x1="6" y1="6" x2="18" y2="18"/>
+                </>
+              ) : (
+                <>
+                  <line x1="3" y1="6" x2="21" y2="6"/>
+                  <line x1="3" y1="12" x2="21" y2="12"/>
+                  <line x1="3" y1="18" x2="21" y2="18"/>
+                </>
+              )}
             </svg>
           </button>
         </div>
+
+        {/* Mobile Dropdown Menu */}
+        {mobileMenuOpen && (
+          <div className={styles.mobileMenu}>
+            <a href="#features" onClick={() => setMobileMenuOpen(false)} className={styles.mobileMenuLink}>Features</a>
+            <a href="#courses" onClick={() => setMobileMenuOpen(false)} className={styles.mobileMenuLink}>Courses</a>
+            <a href="#testimonials" onClick={() => setMobileMenuOpen(false)} className={styles.mobileMenuLink}>Reviews</a>
+            <a href="#pricing" onClick={() => setMobileMenuOpen(false)} className={styles.mobileMenuLink}>Pricing</a>
+            <div className={styles.mobileMenuDivider} />
+            <div className={styles.mobileMenuActions}>
+              <button onClick={toggleTheme} className={styles.themeBtn} style={{ alignSelf: 'flex-start' }} aria-label="Toggle theme">
+                {theme === 'light' ? '🌙 Dark Mode' : '☀️ Light Mode'}
+              </button>
+              <a href="/auth/login" className={styles.navBtnOutline} style={{ textAlign: 'center', width: '100%', display: 'block', padding: '12px' }}>Log In</a>
+              <a href="/auth/register" className={styles.navBtnPrimary} style={{ textAlign: 'center', width: '100%', display: 'block', padding: '12px' }}>Start Free</a>
+            </div>
+          </div>
+        )}
       </nav>
 
       {/* Hero Section */}
@@ -268,23 +301,23 @@ export default function LandingPage() {
           <div className={styles.footerLinks}>
             <div className={styles.footerCol}>
               <h4 className={styles.footerColTitle}>Platform</h4>
-              <a href="#">Courses</a>
-              <a href="#">Live Classes</a>
-              <a href="#">Practice Room</a>
-              <a href="#">Gurus</a>
+              <a href="#courses">Courses</a>
+              <a href="#features">Live Classes</a>
+              <a href="/auth/register">Practice Room</a>
+              <a href="/auth/register">Gurus</a>
             </div>
             <div className={styles.footerCol}>
               <h4 className={styles.footerColTitle}>Academy</h4>
-              <a href="#">About Us</a>
-              <a href="#">Ragas</a>
-              <a href="#">Baithaks</a>
-              <a href="#">Contact</a>
+              <a href="#features">About Us</a>
+              <a href="/auth/register">Ragas</a>
+              <a href="#testimonials">Baithaks</a>
+              <a href="mailto:swarmayipravesh@gmail.com">Contact</a>
             </div>
             <div className={styles.footerCol}>
               <h4 className={styles.footerColTitle}>Legal</h4>
-              <a href="#">Privacy Policy</a>
-              <a href="#">Terms of Service</a>
-              <a href="#">Certification Rules</a>
+              <a href="/privacy-policy">Privacy Policy</a>
+              <a href="/terms">Terms of Service</a>
+              <a href="/certification-rules">Certification Rules</a>
             </div>
           </div>
         </div>

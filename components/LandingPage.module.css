@@ -77,6 +77,10 @@
   gap: 16px;
 }
 
+.mobileMenuBtn {
+  display: none;
+}
+
 .themeBtn {
   width: 36px;
   height: 36px;
@@ -832,6 +836,50 @@
   }
   .mobileMenuBtn {
     display: block;
+    background: none;
+    border: none;
+    color: var(--color-text-primary);
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .mobileMenu {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-bg);
+    border-top: 1px solid var(--color-border);
+    padding: 24px;
+    gap: 16px;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    box-shadow: var(--shadow-md);
+    z-index: 100;
+  }
+  .mobileMenuLink {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--color-border);
+    transition: color var(--transition-fast);
+  }
+  .mobileMenuLink:hover {
+    color: var(--color-primary);
+  }
+  .mobileMenuDivider {
+    height: 1px;
+    background-color: var(--color-border);
+    margin: 8px 0;
+  }
+  .mobileMenuActions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
   }
   .heroTitle {
     font-size: 2.5rem;

@@ -33,6 +33,8 @@ export default function DashboardShell({ children }: { children: React.ReactNode
 
   const userInitial = user?.name ? user.name.charAt(0).toUpperCase() : 'U';
 
+  const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
+
   return (
     <div className={styles.shell}>
       {/* Sidebar - Desktop */}
@@ -79,14 +81,37 @@ export default function DashboardShell({ children }: { children: React.ReactNode
         {/* Top Bar - Mobile Only */}
         <header className={styles.topBar}>
           <div className={styles.topBarLeft}>
-            <img src="/swarmayi-logo.png" alt="Swarmayi" className={styles.topBarLogo} />
-            <span className={styles.topBarBrand}>Swarmayi</span>
+            <img src="/swarmayi-logo.png" alt="Swarmayi" className={styles.topBarLogo} style={{ cursor: 'pointer' }} onClick={() => window.location.href = '/dashboard'} />
+            <span className={styles.topBarBrand} style={{ cursor: 'pointer' }} onClick={() => window.location.href = '/dashboard'}>Swarmayi</span>
           </div>
           <div className={styles.topBarRight}>
-            <button onClick={toggleTheme} className={styles.topBarBtn}>
+            <button onClick={toggleTheme} className={styles.topBarBtn} aria-label="Toggle theme">
               {theme === 'light' ? '🌙' : '☀️'}
             </button>
-            <div className={styles.topBarAvatar}>{userInitial}</div>
+            <div style={{ position: 'relative' }}>
+              <div 
+                className={styles.topBarAvatar} 
+                onClick={() => setProfileDropdownOpen(!profileDropdownOpen)}
+                style={{ cursor: 'pointer' }}
+              >
+                {userInitial}
+              </div>
+              {profileDropdownOpen && (
+                <div className={styles.profileDropdown}>
+                  <div className={styles.dropdownHeader}>
+                    <div className={styles.dropdownName}>{user?.name || 'Student'}</div>
+                    <div className={styles.dropdownEmail}>{user?.email || ''}</div>
+                  </div>
+                  <div className={styles.dropdownDivider} />
+                  <a href="/dashboard/profile" className={styles.dropdownItem} onClick={() => setProfileDropdownOpen(false)}>👤 Profile</a>
+                  {user?.role === 'admin' && (
+                    <a href="/admin" className={styles.dropdownItem} onClick={() => setProfileDropdownOpen(false)}>🔑 Admin Panel</a>
+                  )}
+                  <div className={styles.dropdownDivider} />
+                  <button onClick={handleLogout} className={styles.dropdownItemBtn}>🚪 Log Out</button>
+                </div>
+              )}
+            </div>
           </div>
         </header>
 

@@ -63,6 +63,11 @@ function EnrollForm() {
 
   useEffect(() => {
     const user = getCurrentUser();
+    if (!user) {
+      // Redirect unauthenticated users to login
+      window.location.href = '/auth/login?redirect=/enroll';
+      return;
+    }
     if (user && user.role !== 'admin') {
       setName(user.name);
       setEmail(user.email);
@@ -112,7 +117,7 @@ function EnrollForm() {
     // Simulate payment processing time
     await new Promise(resolve => setTimeout(resolve, 1800));
 
-    // Save payment log
+    // Save to localStorage (for student's own dashboard)
     saveEnrollment({
       studentName: name,
       email,
@@ -124,6 +129,27 @@ function EnrollForm() {
       date: new Date().toISOString(),
       status: 'Paid',
     });
+
+    // POST to server-side shared store (so admin panel sees it from any browser)
+    try {
+      await fetch('/api/enrollments', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          studentName: name,
+          email,
+          phone,
+          plan: isCourse ? `course-${courseId}` : `plan-${planId || 'weekend'}`,
+          planLabel: itemTitle,
+          amount: itemPrice,
+          paymentMethod: payMethod,
+          status: 'Paid',
+        }),
+      });
+    } catch {
+      // Server save failed — enrollment is still in student's localStorage
+      console.warn('Server enrollment save failed; data stored in localStorage only.');
+    }
 
     // If it is a course, automatically add it to the student's active courses profile
     if (isCourse && courseId) {
